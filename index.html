@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For You, Sonia 💕</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@400;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #ffe0ec, #fff0f5, #fce4ec, #f8bbd0);
+        background-size: 400% 400%;
+        animation: gradientShift 8s ease infinite;
+        font-family: "Quicksand", sans-serif;
+        overflow-x: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Floating hearts background */
+      .floating-hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .floating-heart {
+        position: absolute;
+        font-size: 20px;
+        animation: floatUp linear infinite;
+        opacity: 0.6;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(100vh) rotate(0deg) scale(1);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.6;
+        }
+        90% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg) scale(0.5);
+          opacity: 0;
+        }
+      }
+
+      /* Main container */
+      .container {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: 20px;
+        width: 100%;
+        max-width: 600px;
+      }
+
+      /* Cards */
+      .card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        padding: 40px 30px;
+        box-shadow:
+          0 20px 60px rgba(219, 112, 147, 0.25),
+          0 0 0 1px rgba(255, 182, 193, 0.3);
+        display: none;
+        animation: cardAppear 0.6s ease forwards;
+      }
+
+      .card.active {
+        display: block;
+      }
+
+      @keyframes cardAppear {
+        from {
+          opacity: 0;
+          transform: scale(0.8) translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      /* Sticker row */
+      .stickers {
+        font-size: 40px;
+        margin-bottom: 15px;
+        animation: stickerBounce 2s ease-in-out infinite;
+      }
+
+      @keyframes stickerBounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .stickers-small {
+        font-size: 30px;
+        margin: 10px 0;
+      }
+
+      h1 {
+        font-family: "Dancing Script", cursive;
+        font-size: 2.5rem;
+        color: #c2185b;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 10px rgba(194, 24, 91, 0.15);
+      }
+
+      h2 {
+        font-family: "Dancing Script", cursive;
+        font-size: 2rem;
+        color: #d81b60;
+        margin-bottom: 10px;
+      }
+
+      p {
+        color: #6d4c5e;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+
+      .name-highlight {
+        font-family: "Dancing Script", cursive;
+        font-size: 1.4em;
+        color: #e91e63;
+        font-weight: 700;
+      }
+
+      .letter {
+        background: #fff5f8;
+        border: 2px dashed #f48fb1;
+        border-radius: 20px;
+        padding: 25px;
+        margin: 20px 0;
+        text-align: left;
+        font-style: italic;
+        color: #7b4a5a;
+        line-height: 1.8;
+      }
+
+      /* Buttons */
+      .btn-group {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 25px;
+      }
+
+      .btn-yes {
+        background: linear-gradient(135deg, #ec407a, #f06292, #e91e63);
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 700;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(233, 30, 99, 0.4);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-yes::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transform: rotate(45deg);
+        animation: shimmer 2s ease-in-out infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%) rotate(45deg);
+        }
+        100% {
+          transform: translateX(100%) rotate(45deg);
+        }
+      }
+
+      .btn-yes:hover {
+        box-shadow: 0 12px 35px rgba(233, 30, 99, 0.6);
+        transform: translateY(-2px);
+      }
+
+      .btn-no {
+        background: #f5f5f5;
+        color: #999;
+        border: 2px solid #e0e0e0;
+        padding: 12px 30px;
+        font-size: 0.95rem;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 600;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-no:hover {
+        background: #eee;
+      }
+
+      .btn-next {
+        background: linear-gradient(135deg, #f48fb1, #f06292);
+        color: white;
+        border: none;
+        padding: 14px 35px;
+        font-size: 1.1rem;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 700;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(240, 98, 146, 0.35);
+      }
+
+      .btn-next:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(240, 98, 146, 0.5);
+      }
+
+      /* Celebration page */
+      .celebration h1 {
+        font-size: 3rem;
+        animation: pulseText 1.5s ease-in-out infinite;
+      }
+
+      @keyframes pulseText {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .big-heart {
+        font-size: 100px;
+        animation: heartbeat 1s ease-in-out infinite;
+        display: inline-block;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        15% {
+          transform: scale(1.15);
+        }
+        30% {
+          transform: scale(1);
+        }
+        45% {
+          transform: scale(1.1);
+        }
+      }
+
+      /* Sad face for "no" message */
+      .sad-message {
+        display: none;
+        color: #c2185b;
+        font-weight: 700;
+        margin-top: 10px;
+        animation: shake 0.5s ease;
+        font-size: 0.95rem;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+
+      .sad-message.show {
+        display: block;
+      }
+
+      /* Confetti canvas */
+      #confetti-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      /* Photo placeholder */
+      .photo-frame {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 4px solid #f48fb1;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 50px;
+        background: #fff0f5;
+        box-shadow: 0 5px 20px rgba(244, 143, 177, 0.3);
+      }
+
+      /* Safari plan section */
+      .plan-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin: 20px 0;
+      }
+
+      .plan-card {
+        background: #fff5f8;
+        border: 2px solid #f8bbd0;
+        border-radius: 20px;
+        padding: 18px 14px;
+        transition: transform 0.3s ease;
+      }
+
+      .plan-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .plan-card.full-width {
+        grid-column: 1 / -1;
+      }
+
+      .plan-icon {
+        font-size: 40px;
+        margin-bottom: 8px;
+      }
+
+      .plan-title {
+        font-family: "Dancing Script", cursive;
+        font-size: 1.3rem;
+        color: #c2185b;
+        margin-bottom: 5px;
+      }
+
+      .plan-desc {
+        font-size: 0.9rem;
+        color: #8e6278;
+        margin-bottom: 0;
+      }
+
+      /* Safari image gallery */
+      .safari-gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 20px 0;
+      }
+
+      .safari-img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 16px;
+        border: 3px solid #f8bbd0;
+        box-shadow: 0 4px 15px rgba(219, 112, 147, 0.2);
+        transition: transform 0.3s ease;
+      }
+
+      .safari-img:hover {
+        transform: scale(1.05);
+      }
+
+      .safari-img.tall {
+        grid-row: span 2;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="container">
+      <!-- PAGE 1: Forgive Me -->
+      <div class="card active" id="page1">
+        <div class="stickers">🥺💐😿</div>
+        <div class="photo-frame">💑</div>
+        <h1>Hey, Sonia...</h1>
+        <div class="letter">
+          Dear Sonia,<br /><br />
+          I know I messed up, and I'm truly sorry from the bottom of my heart.
+          You mean everything to me, and seeing you upset breaks me. I never
+          want to be the reason behind those sad eyes.<br /><br />
+          I promise to always be kind to you. Always. Not just today, not just
+          when things are easy, but every single day &mdash; even on the hard
+          ones. You deserve nothing but kindness, gentleness, and love, and I
+          swear I will spend every day showing you that. 🥺💕<br /><br />
+          Please give me a chance to make things right...
+        </div>
+        <p>Can you find it in your beautiful heart to forgive me 🙏</p>
+        <div class="btn-group">
+          <button class="btn-yes" id="forgiveYes" onclick="goToPage(2)">
+            Yes, I forgive you 💗
+          </button>
+          <button
+            class="btn-no"
+            id="forgiveNo"
+            onmouseenter="growYesButton('forgiveYes', 'forgiveNo', 'sadMsg1')"
+          >
+            Hmm, no 😤
+          </button>
+        </div>
+        <div class="sad-message" id="sadMsg1">
+          Please don't say no... I can't take it 🥺😭
+        </div>
+      </div>
+
+      <!-- PAGE 2: I Promise -->
+      <div class="card" id="page2">
+        <div class="stickers">🥹✨💖</div>
+        <h2>Thank you, Sonia!</h2>
+        <div class="stickers-small">🎀🧸🌸🍓🦋</div>
+        <p>
+          You have no idea how happy that makes me! I promise to always be kind
+          to you &mdash; to choose softness, to choose patience, to choose you,
+          every single time. 🌍💕
+        </p>
+        <p>
+          You're my favorite person in this entire world,
+          <span class="name-highlight">Sonia</span>, and I never want to take
+          that for granted.
+        </p>
+        <p>But wait... I have something important to ask you...</p>
+        <button class="btn-next" onclick="goToPage(3)">What is it? 👀✨</button>
+      </div>
+
+      <!-- PAGE 3: Be My Valentine -->
+      <div class="card" id="page3">
+        <div class="stickers">💝🌹💌</div>
+        <div class="big-heart">❤️</div>
+        <h1>Sonia, will you be my Valentine?</h1>
+        <div class="stickers-small">🍫🧁🎀💐🫶</div>
+        <p>
+          I want to spend this Valentine's Day and every day after that making
+          you feel like the most special girl in the world. Because you ARE 💖
+        </p>
+        <div class="btn-group">
+          <button class="btn-yes" id="valYes" onclick="celebrate()">
+            YES! 💕🥰
+          </button>
+          <button
+            class="btn-no"
+            id="valNo"
+            onmouseenter="growYesButton('valYes', 'valNo', 'sadMsg2')"
+          >
+            No 😐
+          </button>
+        </div>
+        <div class="sad-message" id="sadMsg2">
+          The "No" button doesn't work... just say yes! 🥺💘
+        </div>
+      </div>
+
+      <!-- PAGE 4: Celebration + Plans -->
+      <div class="card celebration" id="page4">
+        <div class="stickers">🎉🥳💕🎊</div>
+        <div class="big-heart">💖</div>
+        <h1>YAAAY! 🥰</h1>
+        <div class="stickers-small">🧸💐🍓🌸🎀✨💗🫶🦋🍫</div>
+        <p>
+          You just made me the happiest person alive! I love you so so so much!
+        </p>
+
+        <h2>Our Valentine's Plans 💕</h2>
+        <p>Get ready baby, because I have the cutest plans for us...</p>
+
+        <div class="plan-grid">
+          <div class="plan-card">
+            <div class="plan-icon">🏡💕</div>
+            <div class="plan-title">Cute Staycation</div>
+            <p class="plan-desc">
+              Just you and me, cozy vibes, cuddles &mdash; the whole thing 🧸🎀
+            </p>
+          </div>
+          <div class="plan-card">
+            <div class="plan-icon">🦁🌿</div>
+            <div class="plan-title">Safari Adventure</div>
+            <p class="plan-desc">
+              We're going on a safari together! Get ready for the most magical
+              experience 🦒🐘✨
+            </p>
+          </div>
+          <div class="plan-card full-width">
+            <div class="plan-icon">🥞☀️</div>
+            <div class="plan-title">Sunday Brunch</div>
+            <p class="plan-desc">
+              And to wrap it all up &mdash; a beautiful brunch on Sunday. Just
+              us, good food, and all the love 🥂🍓🌸
+            </p>
+          </div>
+        </div>
+
+        <h2>A little sneak peek... 🦒</h2>
+
+        <div class="safari-gallery">
+          <img
+            class="safari-img tall"
+            src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=400&h=600&fit=crop"
+            alt="Giraffe on safari"
+          />
+          <img
+            class="safari-img"
+            src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=400&h=300&fit=crop"
+            alt="Safari sunset"
+          />
+          <img
+            class="safari-img"
+            src="https://images.unsplash.com/photo-1594415974616-346724f43fc1?w=400&h=300&fit=crop"
+            alt="Elephants on safari"
+          />
+        </div>
+
+        <div class="safari-gallery" style="grid-template-columns: 1fr 1fr">
+          <img
+            class="safari-img"
+            src="https://images.unsplash.com/photo-1549366021-9f761d450615?w=400&h=300&fit=crop"
+            alt="Zebras in the wild"
+          />
+          <img
+            class="safari-img"
+            src="https://images.unsplash.com/photo-1518709594023-6eab9bab7b23?w=400&h=300&fit=crop"
+            alt="Lion on safari"
+          />
+        </div>
+
+        <p style="margin-top: 25px">
+          I'm going to make this the best Valentine's Day you've ever had,
+          <span class="name-highlight">Sonia</span>. I promise to always be kind
+          to you, to always love you, and to always choose you. 💕
+        </p>
+
+        <p
+          style="
+            font-family: &quot;Dancing Script&quot;, cursive;
+            font-size: 1.8rem;
+            color: #c2185b;
+          "
+        >
+          Forever yours 💌
+        </p>
+        <div class="stickers">🐻💕🐻</div>
+      </div>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <script>
+      // Floating background hearts
+      const heartsContainer = document.getElementById("floatingHearts");
+      const heartEmojis = [
+        "💕",
+        "💗",
+        "💖",
+        "💘",
+        "🩷",
+        "🌸",
+        "✨",
+        "🦋",
+        "🎀",
+        "💐",
+        "🦒",
+        "🐘",
+      ];
+
+      function createFloatingHeart() {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent =
+          heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize = 15 + Math.random() * 25 + "px";
+        heart.style.animationDuration = 6 + Math.random() * 8 + "s";
+        heart.style.animationDelay = Math.random() * 2 + "s";
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 16000);
+      }
+
+      setInterval(createFloatingHeart, 600);
+      for (let i = 0; i < 15; i++) setTimeout(createFloatingHeart, i * 200);
+
+      // Yes button grows when hovering No
+      const noMessages = [
+        "Please don't say no, Sonia... I can't take it 🥺😭",
+        "Are you sure?! Look how big YES is getting! 😳💗",
+        "You're really gonna break my heart, Sonia? 💔😿",
+        "The button is BEGGING you to say yes! 🙏💕",
+        "I already planned our safari, Sonia! Just say YES 🦒🥺🎀",
+      ];
+
+      let growCount = {};
+
+      function growYesButton(yesId, noId, msgId) {
+        const yesBtn = document.getElementById(yesId);
+        const noBtn = document.getElementById(noId);
+        const msg = document.getElementById(msgId);
+
+        if (!growCount[yesId]) growCount[yesId] = 0;
+        growCount[yesId]++;
+
+        const scale = 1 + growCount[yesId] * 0.15;
+        const extraPadding = growCount[yesId] * 3;
+
+        yesBtn.style.transform = `scale(${Math.min(scale, 2.2)})`;
+        yesBtn.style.padding = `${15 + extraPadding}px ${40 + extraPadding * 2}px`;
+
+        // Shrink No button
+        const noScale = Math.max(1 - growCount[yesId] * 0.1, 0.4);
+        noBtn.style.transform = `scale(${noScale})`;
+        noBtn.style.opacity = Math.max(1 - growCount[yesId] * 0.12, 0.3);
+
+        // Show sad message
+        msg.className = "sad-message show";
+        msg.textContent =
+          noMessages[Math.min(growCount[yesId] - 1, noMessages.length - 1)];
+
+        // Make No run away after a few hovers
+        if (growCount[yesId] >= 4) {
+          const offsetX = (Math.random() - 0.5) * 200;
+          const offsetY = (Math.random() - 0.5) * 100;
+          noBtn.style.position = "relative";
+          noBtn.style.left = offsetX + "px";
+          noBtn.style.top = offsetY + "px";
+        }
+      }
+
+      // Page transitions
+      function goToPage(pageNum) {
+        document.querySelectorAll(".card").forEach((c) => {
+          c.classList.remove("active");
+          c.style.display = "none";
+        });
+        const page = document.getElementById("page" + pageNum);
+        page.style.display = "block";
+        page.style.animation = "none";
+        page.offsetHeight;
+        page.style.animation = "cardAppear 0.6s ease forwards";
+        page.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Celebration with confetti
+      function celebrate() {
+        goToPage(4);
+        launchConfetti();
+      }
+
+      function launchConfetti() {
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const confetti = [];
+        const colors = [
+          "#e91e63",
+          "#f48fb1",
+          "#ff80ab",
+          "#f06292",
+          "#ec407a",
+          "#ff4081",
+          "#ff1744",
+          "#ff6090",
+          "#ffb6c1",
+          "#ffd1dc",
+          "#ff69b4",
+          "#ff85a2",
+          "#e91e63",
+        ];
+        const shapes = ["circle", "heart", "rect"];
+
+        for (let i = 0; i < 200; i++) {
+          confetti.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            w: 8 + Math.random() * 8,
+            h: 8 + Math.random() * 8,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            shape: shapes[Math.floor(Math.random() * shapes.length)],
+            speed: 2 + Math.random() * 4,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.2,
+            drift: (Math.random() - 0.5) * 2,
+          });
+        }
+
+        let frame = 0;
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confetti.forEach((c) => {
+            c.y += c.speed;
+            c.x += c.drift + Math.sin(c.angle) * 0.5;
+            c.angle += c.spin;
+
+            ctx.save();
+            ctx.translate(c.x, c.y);
+            ctx.rotate(c.angle);
+            ctx.fillStyle = c.color;
+            ctx.globalAlpha = 0.9;
+
+            if (c.shape === "heart") {
+              ctx.font = c.w + "px serif";
+              ctx.fillText("💗", 0, 0);
+            } else if (c.shape === "circle") {
+              ctx.beginPath();
+              ctx.arc(0, 0, c.w / 2, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+            }
+            ctx.restore();
+          });
+
+          frame++;
+          if (frame < 300) requestAnimationFrame(animate);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        animate();
+      }
+
+      window.addEventListener("resize", () => {
+        const canvas = document.getElementById("confetti-canvas");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+    </script>
+  </body>
+</html>
